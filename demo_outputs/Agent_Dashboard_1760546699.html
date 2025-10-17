@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🤖 Agent Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #0f172a;
+            color: white;
+        }
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .card.google {
+            border-left: 4px solid #4285f4;
+        }
+        .card.slack {
+            border-left: 4px solid #4a154b;
+        }
+        .card.repurposing {
+            border-left: 4px solid #10b981;
+        }
+        .card.analytics {
+            border-left: 4px solid #f59e0b;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .status-badge {
+            background: #10b981;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .metric {
+            text-align: center;
+            padding: 10px;
+            background: #334155;
+            border-radius: 6px;
+        }
+        .metric-value {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .tool-pill {
+            background: #475569;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            margin: 2px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>🤖 YouTube Content Intelligence Agent</h1>
+            <p>Multi-Tool Autonomous Workflow Dashboard</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card google">
+                <div class="card-title">
+                    📝 Google Docs
+                    <span class="status-badge">Active</span>
+                </div>
+                <p>Professional analysis report generated with AI insights</p>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">1</div>
+                        <div>Document</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">100%</div>
+                        <div>Automated</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card slack">
+                <div class="card-title">
+                    💬 Slack
+                    <span class="status-badge">Active</span>
+                </div>
+                <p>Team notification sent with key insights and next steps</p>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">1</div>
+                        <div>Channel</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">Instant</div>
+                        <div>Delivery</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card repurposing">
+                <div class="card-title">
+                    🔄 Content Repurposing
+                    <span class="status-badge">Active</span>
+                </div>
+                <p>Multi-platform content strategy generated automatically</p>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">5+</div>
+                        <div>Ideas</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">3+</div>
+                        <div>Platforms</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card analytics">
+                <div class="card-title">
+                    📊 Business Impact
+                    <span class="status-badge">Calculated</span>
+                </div>
+                <p>Real value demonstrated through automation</p>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">4+</div>
+                        <div>Hours Saved</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">100%</div>
+                        <div>AI Powered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; color: #94a3b8;">
+            <h3>🎯 Hackathon Submission - Agents in Production</h3>
+            <p>Demonstrating autonomous multi-tool agentic workflows</p>
+            <div style="margin: 20px 0;">
+                <span class="tool-pill">AI Analysis</span>
+                <span class="tool-pill">Google Suite</span>
+                <span class="tool-pill">Slack</span>
+                <span class="tool-pill">Content Strategy</span>
+                <span class="tool-pill">Multi-Platform</span>
+                <span class="tool-pill">Automation</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🤖 YouTube Content Intelligence Agent - Complete Interface</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #fff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .badge {
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .metric {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .tool-pill {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px;
+            display: inline-block;
+        }
+        
+        .workflow-step {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .output-preview {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .section {
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, var(--warning), var(--danger));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎬 YouTube Content Intelligence Agent</h1>
+            <p>🤖 Autonomous Multi-Tool Workflow Automation</p>
+            <div style="margin-top: 20px;">
+                <span class="badge">AI-Powered</span>
+                <span class="badge">Multi-Platform</span>
+                <span class="badge">Autonomous</span>
+                <span class="badge">Production Ready</span>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="section">
+            <h2 class="section-title">🚀 How The Agent Works</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">🔍 1. AI Content Analysis</div>
+                    <p>The agent analyzes YouTube URLs using advanced AI to understand:</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Video content and context</li>
+                        <li>Topics and themes</li>
+                        <li>Target audience</li>
+                        <li>Content value and potential</li>
+                        <li>Repurposing opportunities</li>
+                    </ul>
+                    <div class="output-preview">
+        Video: A short video featuring co-founder of YouTube, Jawed Karim, visiting the San Diego Zoo and commenting on a specific elephant.
+        Type: vlog/personal video
+        Topics: YouTube history, Jawed Karim, San Diego Zoo, elephants
+        Audience: general audience, possibly YouTube enthusiasts
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🎯 2. Autonomous Tool Selection</div>
+                    <p>AI intelligently selects tools based on content analysis:</p>
+                    <div style="margin: 15px 0;">
+                        <span class="tool-pill">google_docs</span> <span class="tool-pill">slack</span> <span class="tool-pill">content_repurposing</span>
+                    </div>
+                    <p><strong>Decision Logic:</strong></p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Content type determines primary tools</li>
+                        <li>Tone influences platform selection</li>
+                        <li>Topics guide content strategy</li>
+                        <li>Value assessment prioritizes efforts</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">⚡ 3. Multi-Tool Execution</div>
+                    <p>Simultaneous execution across multiple platforms:</p>
+                    <div class="workflow-step">
+                        <strong>📝 Google Docs</strong><br>
+                        Professional analysis reports and documentation
+                    </div>
+                    <div class="workflow-step">
+                        <strong>💬 Slack</strong><br>
+                        Team notifications and insights sharing
+                    </div>
+                    <div class="workflow-step">
+                        <strong>📊 Google Sheets</strong><br>
+                        Content calendars and strategy planning
+                    </div>
+                    <div class="workflow-step">
+                        <strong>🔄 Content Repurposing</strong><br>
+                        Multi-platform content strategy generation
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">📈 4. Business Impact Analysis</div>
+                    <p>Real value demonstration through automation:</p>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">4+</div>
+                            <div class="metric-label">Hours Saved</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">5+</div>
+                            <div class="metric-label">Content Ideas</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Platforms</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">100%</div>
+                            <div class="metric-label">Automated</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-Time Results Section -->
+        <div class="section">
+            <h2 class="section-title">📊 Real-Time Agent Results</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">🎯 Content Analysis Results</div>
+                    <div class="output-preview">
+{
+  "actual_video": "A short video featuring co-founder of YouTube, Jawed Karim, visiting the San Diego Zoo and commenting on a specific elephant.",
+  "summary": "The video is a short, informal clip of Jawed Karim visiting the San Diego Zoo and commenting on an elephant.",
+  "topics": [
+    "YouTube history",
+    "Jawed Karim",
+    "San Diego Zoo",
+    "elephants"
+  ],
+  "tone": "casual and conversational",
+  "key_points": [
+    "Jawed Karim's first YouTube video",
+    "San Diego Zoo visit",
+    "elephant commentary"
+  ],
+  "content_type": "vlog/personal video",
+  "target_audience": "general audience, possibly YouTube enthusiasts",
+  "content_value": "historical significance as the first YouTube video",
+  "repurposing_potential": "low, as the content is highly specific to its original purpose",
+  "video_url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+  "analysis_timestamp": "2025-10-15 21:59:52",
+  "analysis_method": "factual_analysis"
+}
+                    </div>
+                    <a href="demo_outputs\YouTube_Analysis_1760545796.html" class="btn" target="_blank">
+                        📝 View Google Docs Analysis
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🔄 Workflow Execution Results</div>
+                    <div class="output-preview">
+Tools Executed: 3/3
+Time Saved: 4 hours
+Content Pieces: 7
+                    </div>
+                    <a href="demo_outputs\Agent_Dashboard_1760545796.html" class="btn" target="_blank">
+                        📊 View Agent Dashboard
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">💬 Communication Output</div>
+                    <div class="output-preview">
+Team notifications sent via Slack
+Key insights and next steps shared
+Automated workflow status updates
+                    </div>
+                    <a href="demo_outputs\Slack_Notification_1760545796.html" class="btn" target="_blank">
+                        💬 View Slack Notification
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🚀 Business Value</div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">3.47s</div>
+                            <div class="metric-label">Execution Time</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">4h</div>
+                            <div class="metric-label">Manual Work Saved</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">7+</div>
+                            <div class="metric-label">Content Ideas</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">3+</div>
+                            <div class="metric-label">Platforms Integrated</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Use Cases Section -->
+        <div class="section">
+            <h2 class="section-title">💼 Practical Use Cases</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">🎬 Content Teams</div>
+                    <p><span class="highlight">Automate video analysis</span> and content strategy generation</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Instant content insights from any YouTube video</li>
+                        <li>Automated multi-platform content planning</li>
+                        <li>Team collaboration through Slack integration</li>
+                        <li>Structured documentation in Google Docs</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">📈 Marketing Agencies</div>
+                    <p><span class="highlight">Scale content operations</span> with AI-powered workflows</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Rapid content opportunity identification</li>
+                        <li>Automated repurposing strategy generation</li>
+                        <li>Multi-client content calendar management</li>
+                        <li>Performance tracking and optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">👑 Social Media Managers</div>
+                    <p><span class="highlight">Create engaging content</span> across multiple platforms</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Platform-specific content adaptation</li>
+                        <li>Trend analysis and opportunity spotting</li>
+                        <li>Automated posting schedule generation</li>
+                        <li>Audience engagement optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🚀 Startup Founders</div>
+                    <p><span class="highlight">Leverage AI automation</span> for content marketing</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Cost-effective content strategy development</li>
+                        <li>Rapid market research and analysis</li>
+                        <li>Automated competitor content monitoring</li>
+                        <li>Scalable content production workflows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Architecture -->
+        <div class="section">
+            <h2 class="section-title">🏗️ Technical Architecture</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">🤖 AI Engine</div>
+                    <p><strong>Groq AI</strong> for rapid content analysis and decision making</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Real-time content understanding</li>
+                        <li>Intelligent tool selection</li>
+                        <li>Strategic planning generation</li>
+                        <li>Natural language processing</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🔧 Tool Integration</div>
+                    <p><strong>Composio Platform</strong> for multi-tool orchestration</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>858+ available integrations</li>
+                        <li>Secure authentication handling</li>
+                        <li>Parallel execution capability</li>
+                        <li>Error handling and recovery</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">🎯 Autonomous Workflow</div>
+                    <p>Intelligent decision engine with contextual awareness</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Content-type based tool selection</li>
+                        <li>Tone and audience adaptation</li>
+                        <li>Multi-platform strategy optimization</li>
+                        <li>Business value maximization</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">📊 Visualization Layer</div>
+                    <p>Real-time output generation and demonstration</p>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Professional document creation</li>
+                        <li>Team communication simulation</li>
+                        <li>Business impact visualization</li>
+                        <li>Interactive dashboard interface</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="section" style="text-align: center;">
+            <h2 class="section-title">🎯 Ready to Transform Your Content Workflow?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                This agent demonstrates the future of autonomous, AI-powered content operations.
+            </p>
+            <div>
+                <a href="demo_outputs\Agent_Dashboard_1760545796.html" class="btn" target="_blank">
+                    📊 View Live Dashboard
+                </a>
+                <a href="demo_outputs\YouTube_Analysis_1760545796.html" class="btn" target="_blank">
+                    📝 View Analysis Report
+                </a>
+                <a href="demo_outputs\Slack_Notification_1760545796.html" class="btn" target="_blank">
+                    💬 View Team Notification
+                </a>
+            </div>
+            <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <h3>🏆 Hackathon Submission</h3>
+                <p><strong>Agents in Production</strong> - Demonstrating real-world agentic workflow automation</p>
+                <p>Built with Groq AI + Composio + Autonomous Decision Making</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading animation
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = (index * 0.1) + 's';
+                card.classList.add('fade-in');
+            });
+            
+            // Add click effects
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1.05)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+        
